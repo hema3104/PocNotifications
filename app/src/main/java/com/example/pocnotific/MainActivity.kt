@@ -37,6 +37,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+        // ✅ SUBSCRIBE USER TO MOVIES TOPIC
+        FirebaseMessaging.getInstance().subscribeToTopic("movies")
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Log.d("FCM_TOPIC", "Subscribed to movies topic")
+                } else {
+                    Log.e("FCM_TOPIC", "Subscription failed")
+                }
+            }
+
         // Initialize Remote Config
         RemoteConfigHelper.init {
             Log.d("REMOTE_CONFIG", "Config Updated")

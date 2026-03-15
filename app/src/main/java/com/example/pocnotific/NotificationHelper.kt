@@ -46,11 +46,6 @@ object NotificationHelper {
             .setContentTitle("Grouped Notifications")
             .setContentText("Multiple notifications received")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setStyle(
-                NotificationCompat.InboxStyle()
-                    .addLine(message)
-                    .setSummaryText("Reminder Group")
-            )
             .setGroup(GROUP_KEY)
             .setGroupSummary(true)
             .build()

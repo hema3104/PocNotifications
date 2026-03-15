@@ -10,17 +10,21 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.google.firebase.messaging.FirebaseMessaging
 
 @Composable
 fun ReminderScreen(context: Context) {
 
     var message by remember { mutableStateOf("") }
 
-    // State variables that will update UI
+    // Remote config state
     var localEnabled by remember { mutableStateOf(true) }
     var pushEnabled by remember { mutableStateOf(true) }
 
-    // Runs when screen loads and when config updates
+    // Toggle state
+    var isSubscribed by remember { mutableStateOf(false) }
+
+    // Runs when screen loads
     LaunchedEffect(Unit) {
         localEnabled = RemoteConfigHelper.isLocalNotificationEnabled()
         pushEnabled = RemoteConfigHelper.isPushNotificationEnabled()
@@ -48,6 +52,7 @@ fun ReminderScreen(context: Context) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // Local notification
         Button(
             onClick = {
                 if (message.isNotEmpty()) {
@@ -61,17 +66,63 @@ fun ReminderScreen(context: Context) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // Push notification
         Button(
             onClick = {
                 Toast.makeText(
                     context,
-                    "Send push notification from Firebase Console",
+                    "Send push notification from Firebase Console (Topic: movies)",
                     Toast.LENGTH_LONG
                 ).show()
             },
             enabled = pushEnabled
         ) {
             Text("Push Notification")
+        }
+
+        Spacer(modifier = Modifier.height(40.dp))
+
+        // MOVIE NOTIFICATION TOGGLE
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Text(
+                text = "Movie Notifications",
+                style = MaterialTheme.typography.bodyLarge
+            )
+
+            Switch(
+                checked = isSubscribed,
+                onCheckedChange = { checked ->
+
+                    isSubscribed = checked
+
+                    if (checked) {
+
+                        FirebaseMessaging.getInstance()
+                            .subscribeToTopic("movies")
+
+                        Toast.makeText(
+                            context,
+                            "Subscribed to Movies notifications",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                    } else {
+
+                        FirebaseMessaging.getInstance()
+                            .unsubscribeFromTopic("movies")
+
+                        Toast.makeText(
+                            context,
+                            "Unsubscribed from Movies notifications",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            )
         }
     }
 }
