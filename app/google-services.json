@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "47469229399",
+    "project_id": "pocnotific",
+    "storage_bucket": "pocnotific.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47469229399:android:aae7c874b4ddb89f62fa12",
+        "android_client_info": {
+          "package_name": "com.example.pocnotific"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpmMJygvHo8kXcQI5YZ6bmqX44uzM-Dh8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
