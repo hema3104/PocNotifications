@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         // Create notification channel
         NotificationHelper.createNotificationChannel(this)
 
-        // Request notification permission (Android 13+)
+        // Request notification permission
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ActivityCompat.requestPermissions(
                 this,
@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-        // ✅ SUBSCRIBE USER TO MOVIES TOPIC
+        // Subscriber user to movies
         FirebaseMessaging.getInstance().subscribeToTopic("movies")
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {

@@ -21,10 +21,8 @@ fun ReminderScreen(context: Context) {
     var localEnabled by remember { mutableStateOf(true) }
     var pushEnabled by remember { mutableStateOf(true) }
 
-    // Toggle state
     var isSubscribed by remember { mutableStateOf(false) }
 
-    // Runs when screen loads
     LaunchedEffect(Unit) {
         localEnabled = RemoteConfigHelper.isLocalNotificationEnabled()
         pushEnabled = RemoteConfigHelper.isPushNotificationEnabled()
@@ -82,7 +80,7 @@ fun ReminderScreen(context: Context) {
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // MOVIE NOTIFICATION TOGGLE
+        // Movie notification toggle
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween

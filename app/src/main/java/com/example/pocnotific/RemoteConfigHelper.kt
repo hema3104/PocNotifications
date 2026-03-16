@@ -19,7 +19,7 @@ object RemoteConfigHelper {
 
         remoteConfig.setConfigSettingsAsync(settings)
 
-        // fallback values
+
         remoteConfig.setDefaultsAsync(
             mapOf(
                 "enable_local_notification" to true,
@@ -27,7 +27,6 @@ object RemoteConfigHelper {
             )
         )
 
-        // Initial fetch
         remoteConfig.fetchAndActivate()
             .addOnCompleteListener {
 
@@ -36,7 +35,7 @@ object RemoteConfigHelper {
                 onConfigUpdated()
             }
 
-        // 🔥 Realtime updates listener
+        // updates listener
         remoteConfig.addOnConfigUpdateListener(object : ConfigUpdateListener {
 
             override fun onUpdate(configUpdate: ConfigUpdate) {
